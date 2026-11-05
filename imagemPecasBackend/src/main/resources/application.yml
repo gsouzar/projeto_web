@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/imagelite
+    url: jdbc:postgresql://localhost:5433/imagelite
     username: postgres
     password: postgres
 
@@ -14,3 +14,6 @@ spring:
     multipart:
       max-file-size: 20MB
       max-request-size: 20MB
+
+server:
+  port: 8080

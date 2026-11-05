@@ -1,3 +1,4 @@
+
 package com.example.imagemPecas.application.images;
 
 import com.example.imagemPecas.domain.entity.Image;
@@ -11,21 +12,47 @@ import java.util.List;
 
 @Component
 public class ImageMapper {
-    public Image mapToImage(MultipartFile file, String name, List<String> tags) throws IOException
-    {
+
+    public Image mapToImage(
+            MultipartFile file,
+            String name,
+            List<String> tags
+    ) throws IOException {
+
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("Arquivo vazio ou inválido");
+        }
+
+        String contentType = file.getContentType();
+
+        if (contentType == null) {
+            throw new IllegalArgumentException(
+                    "Não foi possível identificar o formato da imagem"
+            );
+        }
+
+        ImageExtension extension = ImageExtension.valueof(
+                MediaType.parseMediaType(contentType)
+        );
+
         return Image.builder()
                 .name(name)
-                .tags(String.join(",",tags))
+                .tags(String.join(",", tags))
                 .size(file.getSize())
-                .extension(ImageExtension.valueof(MediaType.valueOf(file.getContentType())))
+                .extension(extension)
                 .file(file.getBytes())
                 .build();
     }
 
-    public ImageDTO imageToDTO(Image image, String url){
+    public ImageDTO imageToDTO(Image image, String url) {
+
         return ImageDTO.builder()
                 .url(url)
-                .extension(image.getExtension().name())
+                .extension(
+                        image.getExtension() != null
+                                ? image.getExtension().name()
+                                : null
+                )
                 .name(image.getName())
                 .size(image.getSize())
                 .uploadDate(image.getUploadDate().toLocalDate())
