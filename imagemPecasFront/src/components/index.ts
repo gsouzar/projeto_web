@@ -1,2 +1,2 @@
-export {Template} from '@/components/Template'
-export {ImageCard} from '@/components/ImageCard'
+export { Template, RenderIf } from "./Template";
+export { ImageCard } from "./ImageCard";

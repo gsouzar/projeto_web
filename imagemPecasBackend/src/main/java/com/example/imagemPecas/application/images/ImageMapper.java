@@ -23,6 +23,16 @@ public class ImageMapper {
             throw new IllegalArgumentException("Arquivo vazio ou inválido");
         }
 
+        if (name == null || name.isBlank() || name.trim().length() > 255) {
+            throw new IllegalArgumentException("Informe um nome com até 255 caracteres");
+        }
+        String normalizedTags = tags == null ? "" : tags.stream()
+                .map(String::trim).filter(tag -> !tag.isEmpty())
+                .collect(java.util.stream.Collectors.joining(","));
+        if (normalizedTags.isEmpty() || normalizedTags.length() > 255) {
+            throw new IllegalArgumentException("Informe tags com até 255 caracteres no total");
+        }
+
         String contentType = file.getContentType();
 
         if (contentType == null) {
@@ -36,8 +46,8 @@ public class ImageMapper {
         );
 
         return Image.builder()
-                .name(name)
-                .tags(String.join(",", tags))
+                .name(name.trim())
+                .tags(normalizedTags)
                 .size(file.getSize())
                 .extension(extension)
                 .file(file.getBytes())

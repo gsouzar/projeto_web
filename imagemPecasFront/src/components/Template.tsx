@@ -1,35 +1,49 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
 interface TemplateProps {
-    children: React.ReactNode
+  children: ReactNode;
+  loading?: boolean;
 }
 
-export const Template: React.FC<TemplateProps> = (props: TemplateProps) => {
-    return(
-        <>
-            <Header/>
-                <div className="container mx-auto mt-8 px-4">
-                    {props.children}
-                </div>
-            <Footer/>
-        </>
-    )
-}
+export const RenderIf = ({ condition = true, children }: { condition?: boolean; children: ReactNode }) =>
+  condition ? <>{children}</> : null;
 
-const Header: React.FC = () =>{
-    return(
-        <header className="bg-red-600 text-white py-3">
-            <div className="container mx-auto flex items-center justify-between px-4">
-                <h1 className="text-3x1 font-bold">Imagem Peças</h1>
-            </div>
-        </header>
-    )
-}
+const Loading = () => (
+  <div role="status" className="flex items-center justify-center gap-3 py-4 text-blue-300">
+    <span className="h-6 w-6 rounded-full border-2 border-blue-400 border-t-transparent motion-safe:animate-spin" aria-hidden="true" />
+    Carregando...
+  </div>
+);
 
-const Footer: React.FC = () =>{
-    return(
-        <footer className="bg-red-600 text-white py-4 mt-8">
-            <div className="container mx-auto text-center">
-                Desenvolvido por Luiz Lozano
-            </div>
-        </footer>
-    )
-}
+export const Template = ({ children, loading = false }: TemplateProps) => (
+  <div className="flex min-h-screen flex-col bg-[#0b1120] text-white">
+    <Header />
+    <main className={`mx-auto w-full max-w-7xl flex-1 px-6 py-10 ${loading ? "motion-safe:animate-pulse" : ""}`} aria-busy={loading}>
+      <RenderIf condition={loading}><Loading /></RenderIf>
+      {children}
+    </main>
+    <Footer />
+  </div>
+);
+
+const Header = () => (
+  <header className="border-b border-white/10 bg-[#111827]">
+    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+      <Link href="/galeria" aria-label="ImageLite — galeria">
+        <span className="text-2xl font-bold tracking-tight">Image<span className="text-blue-400">Lite</span></span>
+        <span className="mt-1 block text-sm text-gray-400">Gerenciamento de imagens de peças</span>
+      </Link>
+      <nav aria-label="Navegação principal" className="flex gap-6 text-sm">
+        <Link className="py-3 hover:text-blue-300" href="/galeria">Galeria</Link>
+        <Link className="py-3 hover:text-blue-300" href="/formulario">Cadastrar imagem</Link>
+      </nav>
+    </div>
+  </header>
+);
+
+const Footer = () => (
+  <footer className="mt-12 border-t border-white/10 px-6 py-6 text-center text-sm text-gray-400">
+    ImageLite — Sistema de gerenciamento de imagens
+  </footer>
+);

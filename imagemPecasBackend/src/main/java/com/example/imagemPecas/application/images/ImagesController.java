@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.io.IOException;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -54,7 +56,8 @@ public class ImagesController {
     // BUSCAR IMAGEM PELO ID
     @GetMapping("/{id}")
     public ResponseEntity<byte[]> getImage(
-            @PathVariable("id") String id
+            @PathVariable("id") String id,
+            @RequestParam(value = "download", defaultValue = "false") boolean download
     ) {
 
         var possibleImage = service.getById(id);
@@ -81,7 +84,9 @@ public class ImagesController {
         return ResponseEntity.ok()
                 .contentType(image.getExtension().getMediaType())
                 .contentLength(arquivo.length)
-                .header(HttpHeaders.CONTENT_DISPOSITION, "inline")
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        (download ? ContentDisposition.attachment() : ContentDisposition.inline())
+                                .filename(image.getFileName(), StandardCharsets.UTF_8).build().toString())
                 .body(arquivo);
     }
 
