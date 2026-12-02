@@ -10,6 +10,7 @@ Projeto de Aplicações Web com Next.js, React, TypeScript, Tailwind CSS, Spring
 - Download ao clicar na imagem ou em **Baixar**, com nome e extensão corretos; **Visualizar** abre uma janela com fechamento por Escape.
 - Cadastro em `/formulario`: nome, tags, arquivo, prévia, validação, envio multipart e confirmação.
 - Estados de carregamento, erro e nenhum resultado; navegação por teclado e layout responsivo.
+- Imagens de demonstração de peças aparecem no perfil local sem Docker, com créditos e links das licenças.
 
 A aparência escura do projeto foi preservada. A opção JPEG usa o valor `JPG` do enum existente. WebP também é suportado.
 

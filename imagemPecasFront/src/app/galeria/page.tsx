@@ -42,7 +42,7 @@ export default function GaleriaPage() {
   }, [service]);
 
   function renderImageCard(image: Image) {
-    return <ImageCard key={image.url} nome={image.name} tamanho={image.size} dataUpload={image.uploadDate} src={image.url} extension={image.extension} />;
+    return <ImageCard key={image.url} nome={image.name} tamanho={image.size} dataUpload={image.uploadDate} src={image.url} previewSrc={image.previewUrl} extension={image.extension} />;
   }
   function renderImageCards() { return images.map(renderImageCard); }
 
@@ -68,6 +68,7 @@ export default function GaleriaPage() {
         <Link href="/formulario" className="button-secondary text-center">Adicionar imagem</Link>
       </form>
       {error && <div role="alert" className="mb-6 rounded-xl border border-red-400/40 bg-red-500/10 p-5 text-red-200">{error}</div>}
+      {!error && images.some(image => image.demo) && <p role="status" className="mb-5 rounded-xl border border-blue-400/30 bg-blue-500/10 p-4 text-sm text-blue-200">Exibindo imagens de demonstração enquanto a API está indisponível.</p>}
       {!loading && !error && <p role="status" className="mb-5 text-sm text-gray-400">{images.length} imagem(ns) encontrada(s)</p>}
       {!loading && !error && images.length === 0 && <div className="rounded-2xl border border-dashed border-white/20 p-12 text-center"><h2 className="text-xl font-semibold">Nenhuma imagem encontrada</h2><p className="mt-2 text-gray-400">Tente outros filtros ou cadastre sua primeira imagem.</p><Link href="/formulario" className="mt-5 inline-block text-blue-300 underline">Cadastrar imagem</Link></div>}
       {!error && <section aria-label="Imagens cadastradas" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{renderImageCards()}</section>}

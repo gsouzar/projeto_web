@@ -10,6 +10,7 @@ import java.time.LocalDate;
 @Builder
 public class ImageDTO {
     private String url;
+    private String previewUrl;
     private String name;
     private String extension;
     private Long size;

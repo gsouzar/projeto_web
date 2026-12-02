@@ -8,6 +8,7 @@ interface ImageCardProps {
   tamanho?: number;
   dataUpload?: string;
   src?: string;
+  previewSrc?: string;
   extension?: string;
 }
 
@@ -18,7 +19,7 @@ export function formatBytes(bytes = 0, decimals = 2): string {
   return `${Number((bytes / 1024 ** index).toFixed(Math.max(0, decimals)))} ${units[index]}`;
 }
 
-export const ImageCard = ({ nome = "Imagem", tamanho = 0, dataUpload, src, extension }: ImageCardProps) => {
+export const ImageCard = ({ nome = "Imagem", tamanho = 0, dataUpload, src, previewSrc, extension }: ImageCardProps) => {
   const dialog = useRef<HTMLDialogElement>(null);
   function download() {
     if (!src) return;
@@ -29,7 +30,7 @@ export const ImageCard = ({ nome = "Imagem", tamanho = 0, dataUpload, src, exten
   return (
     <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#111827] transition-shadow hover:border-blue-400/40 hover:shadow-lg">
       <button type="button" onClick={download} disabled={!src} className="block h-56 w-full cursor-pointer bg-white p-5" aria-label={`Baixar ${nome}`}>
-        {src && <NextImage unoptimized width={480} height={320} src={src} alt={nome} className="h-full w-full object-contain" />}
+        {(previewSrc || src) && <NextImage unoptimized width={480} height={320} src={previewSrc || src!} alt={nome} className="h-full w-full object-contain" />}
       </button>
       <div className="p-5">
         <div className="mb-3 flex items-start justify-between gap-3">
@@ -49,7 +50,7 @@ export const ImageCard = ({ nome = "Imagem", tamanho = 0, dataUpload, src, exten
           <button className="button-secondary" type="button" onClick={() => dialog.current?.close()}>Fechar</button>
         </div>
         <div className="bg-white p-6">
-          {src && <NextImage unoptimized width={1200} height={800} src={src} alt={nome} className="max-h-[65vh] w-full object-contain" />}
+          {(previewSrc || src) && <NextImage unoptimized width={1200} height={800} src={previewSrc || src!} alt={nome} className="max-h-[65vh] w-full object-contain" />}
         </div>
       </dialog>
     </article>

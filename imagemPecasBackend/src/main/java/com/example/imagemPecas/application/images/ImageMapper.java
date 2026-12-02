@@ -9,9 +9,17 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class ImageMapper {
+    private static final Map<String, String> DEMO_IMAGE_URLS = Map.of(
+            "Processador AMD Ryzen 5 2600", "https://upload.wikimedia.org/wikipedia/commons/1/16/AMD_Ryzen_5_2600_%2839851733273%29.jpg",
+            "Placa de vídeo NVIDIA GTX 1080", "https://upload.wikimedia.org/wikipedia/commons/7/75/NVIDIA_GTX1080.jpg",
+            "Placa-mãe de computador", "https://upload.wikimedia.org/wikipedia/commons/6/68/Computer_motherboard.jpg",
+            "Memória RAM DDR4", "https://upload.wikimedia.org/wikipedia/commons/6/6c/RAM_Module_%28SDRAM-DDR4%29.jpg",
+            "Armazenamento SSD SATA", "https://upload.wikimedia.org/wikipedia/commons/3/3e/A_SATA_SSD.jpg"
+    );
 
     public Image mapToImage(
             MultipartFile file,
@@ -58,6 +66,7 @@ public class ImageMapper {
 
         return ImageDTO.builder()
                 .url(url)
+                .previewUrl(DEMO_IMAGE_URLS.get(image.getName()))
                 .extension(
                         image.getExtension() != null
                                 ? image.getExtension().name()
@@ -67,5 +76,9 @@ public class ImageMapper {
                 .size(image.getSize())
                 .uploadDate(image.getUploadDate().toLocalDate())
                 .build();
+    }
+
+    public String previewUrl(Image image) {
+        return DEMO_IMAGE_URLS.get(image.getName());
     }
 }

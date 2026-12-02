@@ -75,6 +75,19 @@ public class ImagesController {
                     .build();
         }
 
+        if (arquivo.length == 1 && arquivo[0] == 0
+                && java.util.Map.of(
+                        "Processador AMD Ryzen 5 2600", true,
+                        "Placa de vídeo NVIDIA GTX 1080", true,
+                        "Placa-mãe de computador", true,
+                        "Memória RAM DDR4", true,
+                        "Armazenamento SSD SATA", true
+                ).containsKey(image.getName())) {
+            return ResponseEntity.status(HttpStatus.SEE_OTHER)
+                    .location(java.net.URI.create(mapper.previewUrl(image)))
+                    .build();
+        }
+
         if (image.getExtension() == null) {
             return ResponseEntity
                     .status(HttpStatus.INTERNAL_SERVER_ERROR)

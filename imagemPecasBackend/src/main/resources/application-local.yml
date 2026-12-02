@@ -6,6 +6,11 @@ spring:
     password:
   jpa:
     database: H2
+    defer-datasource-initialization: true
     hibernate:
       ddl-auto: update
     show-sql: false
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:db/demo-images-local.sql
