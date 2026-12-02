@@ -1,6 +1,6 @@
 # Frontend ImageLite
 
-Interface Next.js do gerenciador de imagens de peças. Consulte o [README principal](../README.md) para configuração, funcionalidades das aulas 12–15 e comandos de verificação.
+Interface Next.js do gerenciador de imagens de peças. Consulte o [README principal](../README.md) para configuração, funcionalidades e comandos de verificação.
 
 ```bash
 npm ci

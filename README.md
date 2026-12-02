@@ -11,16 +11,7 @@ Projeto de Aplicações Web com Next.js, React, TypeScript, Tailwind CSS, Spring
 - Cadastro em `/formulario`: nome, tags, arquivo, prévia, validação, envio multipart e confirmação.
 - Estados de carregamento, erro e nenhum resultado; navegação por teclado e layout responsivo.
 
-## Relação com os roteiros
-
-| Roteiro | Implementação final |
-| --- | --- |
-| Aula 12 | `Template` com Header/Footer, container, barrel, alias `@`, `ImageCard`, modelo `Image`, `ImageService`, estado e componentes cliente. |
-| Aula 13 | Consulta assíncrona, CORS para `http://localhost:3000`, lista dinâmica com `renderImageCard`/`renderImageCards` e chave pela URL. |
-| Aula 14 | Input, select, Buscar e Adicionar imagem; parâmetros `query`/`extension`; download; ponto e extensão minúscula no nome do arquivo. |
-| Aula 15 | `formatBytes`, `@JsonFormat`, extensão no card, hover, `Template.loading`, spinner, `RenderIf`, animação e navegação com `Link` ao formulário. |
-
-O formulário de upload foi concluído usando o POST que o backend já oferecia, além da preparação de tela descrita na aula 15. Os exemplos intermediários das aulas foram substituídos pelo resultado final. A aparência escura do projeto foi preservada. A opção JPEG usa o valor `JPG` do enum existente, evitando alterar os registros do banco. WebP também já era suportado.
+A aparência escura do projeto foi preservada. A opção JPEG usa o valor `JPG` do enum existente. WebP também é suportado.
 
 ## Executar localmente
 
@@ -40,7 +31,7 @@ No Linux/macOS, use `./mvnw spring-boot:run`.
 - pgAdmin: `http://localhost:15432`, acesso local `admin@admin.com` / `admin`.
 - API: `http://localhost:8080/v1/images`.
 
-As credenciais do Compose são apenas para desenvolvimento local. Os dados ficam em `imagemPecasBackend/data` (ignorado pelo Git). Não é necessário apagar o banco para executar as atividades.
+As credenciais do Compose são apenas para desenvolvimento local. Os dados ficam em `imagemPecasBackend/data` (ignorado pelo Git). Não é necessário apagar o banco para executar o projeto.
 
 ### Frontend
 
