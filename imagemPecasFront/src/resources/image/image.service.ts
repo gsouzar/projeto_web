@@ -5,7 +5,8 @@ export class ImageService {
 
   async buscar(query = "", extension = "", signal?: AbortSignal): Promise<Image[]> {
     const params = new URLSearchParams({ query: query.trim(), extension });
-    const response = await fetch(`${this.baseURL}?${params}`, { cache: "no-store", signal });
+    const response = await fetch(`${this.baseURL}?${params}`, { cache: "no-store", signal })
+      .catch(() => { throw new Error("Não foi possível conectar à API. Inicie o backend e tente novamente."); });
     await this.checkResponse(response);
     return response.json();
   }
@@ -15,7 +16,8 @@ export class ImageService {
     form.append("file", file);
     form.append("name", name.trim());
     form.append("tags", tags);
-    const response = await fetch(this.baseURL, { method: "POST", body: form });
+    const response = await fetch(this.baseURL, { method: "POST", body: form })
+      .catch(() => { throw new Error("Não foi possível conectar à API. Inicie o backend e tente novamente."); });
     await this.checkResponse(response);
   }
 

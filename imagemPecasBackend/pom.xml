@@ -52,11 +52,11 @@
 			<scope>provided</scope>
 		</dependency>
 
-		<!-- H2 para testes -->
+		<!-- H2 para desenvolvimento local e testes -->
 		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
-			<scope>test</scope>
+			<scope>runtime</scope>
 		</dependency>
 
 		<!-- Testes JPA -->

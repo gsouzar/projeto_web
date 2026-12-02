@@ -33,6 +33,15 @@ No Linux/macOS, use `./mvnw spring-boot:run`.
 
 As credenciais do Compose são apenas para desenvolvimento local. Os dados ficam em `imagemPecasBackend/data` (ignorado pelo Git). Não é necessário apagar o banco para executar o projeto.
 
+### Sem Docker (banco local H2)
+
+```powershell
+cd imagemPecasBackend
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+```
+
+Os dados ficam em `imagemPecasBackend/data` e permanecem entre execuções. Esse banco local é separado do PostgreSQL.
+
 ### Frontend
 
 Em outro terminal:
